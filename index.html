@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1b120c" />
+    <title>مُعتَّق — قهوة باردة، مُعتّقة بالتقطير البطيء</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="scene.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="scene" id="scene">
+      <div class="stage" id="stage" data-state="0" data-act="0">
+        <!-- z0: خلفية القهوة الداكنة عند تعطيل الجافاسكريبت أو الويب جي إل -->
+        <div class="field" data-tone="dark"></div>
+
+        <!-- z1: مسرح الويب جي إل ثلاثي الأبعاد: البار، الزجاجات، الثلج، والكوب -->
+        <canvas id="gl" aria-hidden="true"></canvas>
+
+        <!-- z2: واجهة المستخدم العائمة فوق المشهد ثلاثي الأبعاد -->
+        <header class="bar">
+          <span class="brand" data-ui data-tone="dark">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="32" fill="currentColor" />
+              <circle class="brand-moon" cx="30" cy="32" r="17" />
+              <circle cx="37.5" cy="28.5" r="15" fill="currentColor" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">مُعتَّق</span>
+              <span class="brand-kind">قهوة باردة</span>
+            </span>
+          </span>
+
+          <div class="bar-actions">
+            <span class="bar-note" data-ui data-tone="dark">زجاجة 330 مل</span>
+          </div>
+        </header>
+
+        <!-- الفصل 1: المشروبات الثلاثة ومؤشرات التذوق -->
+        <div class="captions" data-ui data-tone="dark">
+          <section class="caption is-on" data-state="0">
+            <h1 class="title">
+              <span class="line" style="--i: 1"><span>قهوة باردة،</span></span>
+              <span class="line" style="--i: 2"><span>مُعتّقة.</span></span>
+            </h1>
+            <p class="notes"><span class="line" style="--i: 3"><span>سوداء معتقة · لاتيه التمر · كريمة الهيل</span></span></p>
+          </section>
+          <section class="caption" data-state="1">
+            <h2 class="title"><span class="line" style="--i: 1"><span>سوداء معتقة</span></span></h2>
+          </section>
+          <section class="caption" data-state="2">
+            <h2 class="title"><span class="line" style="--i: 1"><span>لاتيه التمر</span></span></h2>
+          </section>
+          <section class="caption" data-state="3">
+            <h2 class="title">
+              <span class="line" style="--i: 1"><span>كريمة</span></span>
+              <span class="line" style="--i: 2"><span>الهيل</span></span>
+            </h2>
+          </section>
+
+          <!-- شريط النوتات التذوقية الحسية التفاعلية -->
+          <div class="tasting-bar" id="tastingBar" data-ui data-tone="dark">
+            <span class="taste-tag" id="tasteAcidity">حموضة متزنة</span>
+            <span class="taste-tag" id="tasteBody">قوام ممتلئ</span>
+            <span class="taste-tag" id="tasteNotes">شوكولاتة داكنة 85% · لوز محمص</span>
+          </div>
+        </div>
+
+        <nav class="index" data-ui data-tone="dark" aria-label="المشروبات">
+          <p class="count" aria-hidden="true">
+            <span class="count-now"><span class="roll"><span>01</span><span>02</span><span>03</span></span></span>
+            <span class="count-dash">—</span>
+            <span>03</span>
+          </p>
+          <ol class="ticks">
+            <li><button type="button" data-go="0" aria-label="سوداء معتقة"></button></li>
+            <li><button type="button" data-go="1" aria-label="لاتيه التمر"></button></li>
+            <li><button type="button" data-go="2" aria-label="كريمة الهيل"></button></li>
+          </ol>
+        </nav>
+
+        <!-- الفصل 2: فحص الزجاجة المجهري وخطوط التتبع الثلاثية -->
+        <section class="detail" data-ui data-tone="dark" aria-label="تفاصيل القهوة السوداء">
+          <svg class="leaders" aria-hidden="true" focusable="false">
+            <g class="leader" data-n="0"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+            <g class="leader" data-n="1"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+            <g class="leader" data-n="2"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+          </svg>
+          <article class="callout" data-n="0">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>استخلاص 18 ساعة</span></span></h3>
+          </article>
+          <article class="callout" data-n="1">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>330 مل</span></span></h3>
+          </article>
+          <article class="callout" data-n="2">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>بدون سكر مضاف</span></span></h3>
+          </article>
+        </section>
+
+        <!-- الفصل 3: الكلمة المحفورة على جدار البار في الويب جي إل -->
+        <p class="slow">تَعتِيقٌ بَطِيء.</p>
+
+        <!-- الفصل 4: التكوين المتكامل للزجاجات مع الكوب وزر الطلب -->
+        <section class="final" data-ui data-tone="dark">
+          <div class="final-body">
+            <h2 class="final-title">
+              <span class="line" style="--i: 0"><span>قهوة باردة،</span></span>
+              <span class="line" style="--i: 1"><span>مُعتّقة.</span></span>
+            </h2>
+            <button type="button" class="pill" id="openDrawerBtn">
+              <span>اطلب صندوق التجربة</span>
+              <i class="pill-round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M17 17 7 7M15 7H7v8" /></svg>
+              </i>
+            </button>
+          </div>
+        </section>
+
+        <p class="hint" data-ui data-tone="dark" aria-hidden="true"><span>مرّر للأسفل</span><i></i></p>
+      </div>
+    </main>
+
+    <footer class="foot" id="foot">
+      <!-- ملصق ظهر الزجاجة على جدار البار -->
+      <div class="back">
+        <svg class="back-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="32" fill="#f3e9dc" />
+          <circle cx="30" cy="32" r="17" fill="#c98a4b" />
+          <circle cx="37.5" cy="28.5" r="15" fill="#f3e9dc" />
+        </svg>
+        <p class="back-name">مُعتَّق</p>
+        <p class="back-kind">قهوة باردة معتقة</p>
+        <ul class="back-list">
+          <li>سوداء معتقة</li>
+          <li>لاتيه التمر</li>
+          <li>كريمة الهيل</li>
+        </ul>
+        <p class="back-text">قهوة باردة مستخلصة ببطء شديد على مدار 18 ساعة متواصلة من أندر محاصيل البن الخولاني العتيق. خالية تماماً من السكر المضاف والمواد الحافظة.</p>
+        <p class="back-size">330 مل</p>
+      </div>
+
+      <!-- زاوية الاستوديو -->
+      <a class="studio" href="#">
+        <span>صُنع بواسطة لقمان الهتاري</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 17 7 7M15 7H7v8" /></svg>
+      </a>
+    </footer>
+
+    <!-- نافذة الطلب الزجاجية الفاخرة (Glassmorphism Quick Order Drawer) -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="order-drawer" id="orderDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 class="drawer-title">صندوق تجربة مُعتَّق</h2>
+          <p class="drawer-sub">اختر تشكيلة زجاجاتك المستخلصة ببطء</p>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="drawer-content">
+        <!-- اختيار حجم الصندوق -->
+        <div class="box-selection">
+          <label class="box-card active" data-box="6">
+            <input type="radio" name="boxSize" value="6" checked />
+            <div class="box-info">
+              <span class="box-name">صندوق النخبة (6 زجاجات)</span>
+              <span class="box-desc">تجربة متكاملة لجميع النكهات</span>
+            </div>
+            <span class="box-price">185 ر.س</span>
+          </label>
+
+          <label class="box-card" data-box="12">
+            <input type="radio" name="boxSize" value="12" />
+            <div class="box-info">
+              <span class="box-name">صندوق الضيافة (12 زجاجة)</span>
+              <span class="box-desc">المجموعة الكبرى — وفر 30 ر.س</span>
+            </div>
+            <span class="box-price">340 ر.س</span>
+          </label>
+        </div>
+
+        <!-- تخصيص النكهات داخل الصندوق -->
+        <div class="flavors-customizer">
+          <div class="customizer-header">
+            <h3 class="section-title">توزيع النكهات في الصندوق</h3>
+            <span class="slots-counter"><b id="slotsUsed">6</b> / <b id="slotsMax">6</b> زجاجات</span>
+          </div>
+
+          <div class="flavor-row" data-flavor="black">
+            <div class="flavor-meta">
+              <span class="flavor-dot" style="background:#1B120C"></span>
+              <div>
+                <h4 class="flavor-name">سوداء معتقة</h4>
+                <p class="flavor-hint">استخلاص 18 ساعة · شوكولاتة داكنة</p>
+              </div>
+            </div>
+            <div class="counter-ctrl">
+              <button type="button" class="cnt-btn dec" data-flavor="black" data-action="dec">-</button>
+              <span class="cnt-val" id="cnt-black">2</span>
+              <button type="button" class="cnt-btn inc" data-flavor="black" data-action="inc">+</button>
+            </div>
+          </div>
+
+          <div class="flavor-row" data-flavor="oat">
+            <div class="flavor-meta">
+              <span class="flavor-dot" style="background:#B98A5E"></span>
+              <div>
+                <h4 class="flavor-name">لاتيه التمر</h4>
+                <p class="flavor-hint">حليب شوفان عضوي · دبس تمر خلاص</p>
+              </div>
+            </div>
+            <div class="counter-ctrl">
+              <button type="button" class="cnt-btn dec" data-flavor="oat" data-action="dec">-</button>
+              <span class="cnt-val" id="cnt-oat">2</span>
+              <button type="button" class="cnt-btn inc" data-flavor="oat" data-action="inc">+</button>
+            </div>
+          </div>
+
+          <div class="flavor-row" data-flavor="vanilla">
+            <div class="flavor-meta">
+              <span class="flavor-dot" style="background:#C98A4B"></span>
+              <div>
+                <h4 class="flavor-name">كريمة الهيل</h4>
+                <p class="flavor-hint">هيل أخضر ملكي · فانيلا طبيعية</p>
+              </div>
+            </div>
+            <div class="counter-ctrl">
+              <button type="button" class="cnt-btn dec" data-flavor="vanilla" data-action="dec">-</button>
+              <span class="cnt-val" id="cnt-vanilla">2</span>
+              <button type="button" class="cnt-btn inc" data-flavor="vanilla" data-action="inc">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- زر الواقع المعزز AR -->
+        <div class="ar-action-box">
+          <button type="button" class="ar-btn" id="arLaunchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ar-icon"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span>معاينة الزجاجة في غرفتك (واقع معزز AR)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- أسفل النافذة: الإجمالي والدفع -->
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>الإجمالي النهائي:</span>
+          <span class="total-price" id="totalPrice">185 ر.س</span>
+        </div>
+        <button type="button" class="pay-btn apple-pay" id="applePayBtn">
+          <span> الدفع السريع عبر Apple Pay</span>
+        </button>
+        <button type="button" class="pay-btn mada-pay" id="madaPayBtn">
+          <span>إتمام الطلب ببطاقة مدى / البطاقة الائتمانية</span>
+        </button>
+      </div>
+    </aside>
+
+    <script src="scene.js"></script>
+  </body>
+</html>
